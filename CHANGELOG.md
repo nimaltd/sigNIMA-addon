@@ -10,6 +10,13 @@ and each protocol follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ### Added
 
+- ADS1299 1.0.0: TI's 4, 6 and 8 channel EEG front end, on top of SPI in mode 1: its
+  commands, the registers written and read with what they say, and each data frame's
+  lead-off status and channels in µV, at the gain each channel's CHnSET has, or one
+  chosen. The channels come from the ID register, and daisy-chained chips show one
+  frame after another. A model for any SPI chip: a decoder on top of SPI reads both
+  lines.
+
 - CAN 1.0.0: CAN 2.0A and 2.0B from a transceiver's RX, stuff bits taken out, the
   bit timing found again at each change, and the CRC-15 checked; CAN FD with its data
   phase at the data rate after BRS. Each frame is handed on, for packets on CAN.
@@ -24,3 +31,8 @@ and each protocol follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 - UART 1.0.0, SPI 1.0.0, I2C 1.0.0 and Modbus RTU 1.0.0, as they were built
   into sigNIMA until now.
+
+### Fixed
+
+- SPI 1.0.1: a capture that starts with the chip selected no longer reads the clocks
+  that come while it is not.

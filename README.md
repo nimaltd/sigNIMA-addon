@@ -31,6 +31,7 @@ everyone as soon as it is here on `main`, with no new sigNIMA.
 | PWM and servo | [pwm.js](protocols/pwm/pwm.js) | Duty cycle and frequency, or a servo's angle |
 | Manchester | [manchester.js](protocols/manchester/manchester.js) | IEEE 802.3 or G. E. Thomas bits, and words of them |
 | Modbus RTU | [modbus-rtu.yaml](protocols/modbus-rtu/modbus-rtu.yaml) | Modbus RTU frames on a UART |
+| ADS1299 | [ads1299.js](protocols/ads1299/ads1299.js) | TI's EEG front end on SPI: commands, registers in words, and each channel in µV at its own gain |
 
 Each one's version, and the lowest sigNIMA it works with, are in
 [index.json](index.json).
