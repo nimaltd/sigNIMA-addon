@@ -6,7 +6,7 @@ lists what changed in each, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and each protocol follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## 2026-11-29
 
 ### Added
 
@@ -33,15 +33,6 @@ and each protocol follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 - Test helpers for SPI, I2C, UART and CAN signals, and for decoders on top of
   another.
 
-### Fixed
-
-- I2C 1.0.1: no error at each stop and repeated start. Each comes with a clock of
-  its own, SCL rising before SDA changes, which was taken for a bit.
-
-## 2026-11-29
-
-### Added
-
 - ADS1299 1.0.0: TI's 4, 6 and 8 channel EEG front end, on top of SPI in mode 1: its
   commands, the registers written and read with what they say, and each data frame's
   lead-off status and channels in µV, at the gain each channel's CHnSET has, or one
@@ -66,3 +57,8 @@ and each protocol follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 - UART 1.0.0, SPI 1.0.0, I2C 1.0.0 and Modbus RTU 1.0.0, as they were built
   into sigNIMA until now. SPI waits for its chip select where a capture starts with
   the chip selected.
+
+### Fixed
+
+- I2C 1.0.1: no error at each stop and repeated start. Each comes with a clock of
+  its own, SCL rising before SDA changes, which was taken for a bit.
