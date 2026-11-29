@@ -21,7 +21,10 @@ sigrok's `.sr`, VCD or CSV, as sigNIMA saves them.
 2. Raise its `version`: the last number for a fix, the middle one for something
    new, the first when its options or rows change so that saved tabs read
    differently.
-3. Set its `signima` to the lowest sigNIMA version it works with.
+3. Set its `signima` to the lowest sigNIMA version it works with, and, for a
+   chip or a device rather than a protocol, `group: "device"`: sigNIMA lists it
+   with the devices, or, when it sits on a protocol with `on`, with the
+   components on a bus.
 4. Add or change its test in `tests/<id>.test.mjs`: make the signal it reads with
    the `Bus` in [tests/helpers.mjs](tests/helpers.mjs), at real timings, and check
    what it finds. `npm test` runs them all with a copy of sigNIMA's engine,

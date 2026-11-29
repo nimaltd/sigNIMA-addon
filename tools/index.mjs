@@ -55,6 +55,7 @@ for (const folder of readdirSync(PROTOCOLS, { withFileTypes: true }).filter((ent
       version: String(meta.version),
       signima: String(meta.signima),
       ...(meta.on ? { on: String(meta.on) } : {}),
+      ...(meta.group === "device" ? { group: "device" } : {}),
       file: where,
       size: bytes.length,
       sha256: createHash("sha256").update(bytes).digest("hex"),
