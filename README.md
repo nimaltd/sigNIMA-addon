@@ -14,24 +14,78 @@ everyone as soon as it is here on `main`, with no new sigNIMA.
 
 ## 📦 The protocols
 
+sigNIMA's Add decoder lists them as here: protocols, devices with signals of their own, and
+components that sit on a protocol.
+
+### Protocols
+
 | Protocol | File | What it reads |
 |---|---|---|
 | UART | [uart.js](protocols/uart/uart.js) | Asynchronous serial: start bit, data, parity, stop bits |
 | SPI | [spi.js](protocols/spi/spi.js) | SCK, MOSI, MISO and CS |
 | QSPI | [qspi.js](protocols/qspi/qspi.js) | Quad, dual and single SPI flash: each command's address, mode bits, dummy clocks and data on 1, 2 or 4 lines; fixed phases, QPI and DTR |
 | I2C | [i2c.js](protocols/i2c/i2c.js) | SCL and SDA, 7-bit addresses |
+| I3C | [i3c.js](protocols/i3c/i3c.js) | MIPI I3C SDR: addresses, CCCs, T-bits, and dynamic address assignment |
 | I2S | [i2s.js](protocols/i2s/i2s.js) | Digital audio: I2S, left- and right-justified |
 | CAN | [can.js](protocols/can/can.js) | CAN 2.0A/B and CAN FD from a transceiver's RX: IDs, data, stuff bits, CRC-15 |
+| LIN | [lin.js](protocols/lin/lin.js) | LIN frames: break, sync, protected ID, data, classic or enhanced checksum; the bit rate from each sync |
 | USB | [usb.js](protocols/usb/usb.js) | USB 1.1 low and full speed on D+ and D-: PIDs, tokens, data, CRC5 and CRC16 |
+| USB Power Delivery | [usb-pd.js](protocols/usb-pd/usb-pd.js) | USB PD on CC: BMC, SOP, messages, each PDO's voltage and current, requests, CRC-32 |
+| SDIO / SD (native mode) | [sdio.js](protocols/sdio/sdio.js) | SD, SDIO and eMMC on CLK, CMD and DAT0-3: commands, responses, CID and CSD, data blocks with each line's CRC16 |
+| MDIO | [mdio.js](protocols/mdio/mdio.js) | Ethernet PHY management, clause 22 and 45, with the standard registers named |
 | SWD | [swd.js](protocols/swd/swd.js) | ARM Serial Wire Debug: requests, ACKs, data, DP and AP registers |
 | JTAG | [jtag.js](protocols/jtag/jtag.js) | The TAP's states, and IR and DR in and out |
 | 1-Wire | [onewire.js](protocols/onewire/onewire.js) | Resets, presence, ROM commands and codes, standard and overdrive |
-| DHT11 / DHT22 | [dht.js](protocols/dht/dht.js) | Humidity and temperature, checksum checked |
-| WS2812 | [ws2812.js](protocols/ws2812/ws2812.js) | Addressable LEDs: each LED's colour, GRB, RGB or with white |
+| PS/2 | [ps2.js](protocols/ps2/ps2.js) | Keyboards and mice, both directions, parity checked, keys pressed and released by name |
+| Wiegand | [wiegand.js](protocols/wiegand/wiegand.js) | Card and keypad readers on D0 and D1: 26, 34 and 37-bit cards, parity checked, keys |
+| IR remote (NEC, RC5) | [ir-remote.js](protocols/ir-remote/ir-remote.js) | From an IR receiver's output: NEC, extended NEC, Samsung, repeats, and RC5 with its toggle bit |
+| DMX512 | [dmx512.js](protocols/dmx512/dmx512.js) | Stage lighting from an RS-485 RX: break, MAB, start code, and each slot's value |
+| DShot | [dshot.js](protocols/dshot/dshot.js) | DShot150 to 1200 to ESCs: throttle, commands, telemetry bit, CRC; bidirectional too |
 | PWM and servo | [pwm.js](protocols/pwm/pwm.js) | Duty cycle and frequency, or a servo's angle |
+| Quadrature encoder | [quadrature.js](protocols/quadrature/quadrature.js) | A, B and index: position, direction, speed in steps/s or rpm |
+| STEP / DIR | [step-dir.js](protocols/step-dir/step-dir.js) | Stepper drivers' STEP, DIR and EN: position, direction, step rate or rpm |
 | Manchester | [manchester.js](protocols/manchester/manchester.js) | IEEE 802.3 or G. E. Thomas bits, and words of them |
 | Modbus RTU | [modbus-rtu.yaml](protocols/modbus-rtu/modbus-rtu.yaml) | Modbus RTU frames on a UART |
-| ADS1299 | [ads1299.js](protocols/ads1299/ads1299.js) | TI's EEG front end on SPI: commands, registers in words, and each channel in µV at its own gain |
+| SMBus / PMBus | [smbus.js](protocols/smbus/smbus.js) | SMBus transactions on I2C with the PEC checked; PMBus and Smart Battery commands with their values |
+| AT commands | [at-commands.js](protocols/at-commands/at-commands.js) | Commands to modems and modules on a UART, their answers, OK and ERROR codes |
+| MIDI | [midi.js](protocols/midi/midi.js) | MIDI 1.0 on a UART: notes, controllers, programs, pitch bend, SysEx, real-time |
+| S.BUS | [sbus.js](protocols/sbus/sbus.js) | RC receivers on a UART at 100000 8E2 inverted: 16 channels, flags, failsafe |
+| CANopen | [canopen.js](protocols/canopen/canopen.js) | On CAN: NMT, SYNC, EMCY, PDOs, heartbeats, and SDOs with objects and abort codes |
+| J1939 | [j1939.js](protocols/j1939/j1939.js) | On CAN: PGNs, values in their units, the transport protocol put back together, DM1 trouble codes |
+
+### Devices
+
+| Device | File | What it reads |
+|---|---|---|
+| DHT11 / DHT22 | [dht.js](protocols/dht/dht.js) | Humidity and temperature, checksum checked |
+| WS2812 | [ws2812.js](protocols/ws2812/ws2812.js) | Addressable LEDs: each LED's colour, GRB, RGB or with white |
+| HD44780 LCD | [hd44780.js](protocols/hd44780/hd44780.js) | Character LCDs in 4 or 8 bits: instructions, cursor moves, text, the busy flag |
+| HX711 | [hx711.js](protocols/hx711/hx711.js) | Load-cell ADC: each 24-bit reading, the next gain and channel, and a weight |
+
+### Components on a bus
+
+| Component | File | On | What it reads |
+|---|---|---|---|
+| ADS1299 | [ads1299.js](protocols/ads1299/ads1299.js) | SPI | TI's EEG front end: commands, registers in words, and each channel in µV at its own gain |
+| SPI flash (25 series, W25Q) | [spi-flash.js](protocols/spi-flash/spi-flash.js) | SPI | Reads, programs, erases, status registers, the JEDEC ID with its maker and size |
+| nRF24L01+ | [nrf24l01.js](protocols/nrf24l01/nrf24l01.js) | SPI | Commands, registers with what they say, payloads, and STATUS |
+| SD card (SPI mode) | [sd-spi.js](protocols/sd-spi/sd-spi.js) | SPI | Commands, R1/R3/R7, data blocks with CRC16, CID and CSD |
+| MCP2515 | [mcp2515.js](protocols/mcp2515/mcp2515.js) | SPI | Instructions, registers by name, and the CAN frames in its buffers |
+| SX127x LoRa (SX1276, RFM95) | [sx127x.js](protocols/sx127x/sx127x.js) | SPI | Registers in LoRa and FSK mode, the frequency, modes, and the FIFO |
+| TFT display (ILI9341, ST7735, ST7789) | [tft-spi.js](protocols/tft-spi/tft-spi.js) | SPI and D/C | Commands, the window, the pixel format, and the pixels |
+| MAX7219 / MAX7221 | [max7219.js](protocols/max7219/max7219.js) | SPI | Digits in Code B or segments, intensity, scan limit, chained chips |
+| ENC28J60 | [enc28j60.js](protocols/enc28j60/enc28j60.js) | SPI | Opcodes, banked registers, PHY registers, and Ethernet frames in its buffer |
+| EEPROM 24Cxx | [eeprom-24cxx.js](protocols/eeprom-24cxx/eeprom-24cxx.js) | I2C | Writes, random and current-address reads, write-cycle polling |
+| SSD1306 / SH1106 OLED | [ssd1306.js](protocols/ssd1306/ssd1306.js) | I2C | Commands with what they set, and display data by page and column |
+| BME280 / BMP280 | [bme280.js](protocols/bme280/bme280.js) | I2C | Settings, and °C, hPa and %RH with the chip's own calibration |
+| MPU-6050 / MPU-6500 / MPU-9250 | [mpu6050.js](protocols/mpu6050/mpu6050.js) | I2C | Registers, and g, °/s and °C at the full scale set |
+| DS3231 / DS1307 RTC | [ds3231.js](protocols/ds3231/ds3231.js) | I2C | Time and date, alarms, control, status and temperature |
+| INA219 / INA226 | [ina219.js](protocols/ina219/ina219.js) | I2C | Shunt and bus voltage, current and power |
+| SHT3x / SHT4x | [sht3x.js](protocols/sht3x/sht3x.js) | I2C | °C and %RH with each CRC checked, status and serial number |
+| ADS1115 / ADS1015 | [ads1115.js](protocols/ads1115/ads1115.js) | I2C | The configuration, and each conversion in volts |
+| I/O expander (PCF8574, MCP23017) | [io-expander.js](protocols/io-expander/io-expander.js) | I2C | Pins written and read; MCP23017 and MCP23008 registers by name |
+| NMEA 0183 (GPS) | [nmea0183.js](protocols/nmea0183/nmea0183.js) | UART | Sentences with checksums: time, position, fix, satellites, speed |
+| TMC2209 / TMC2208 | [tmc2209.js](protocols/tmc2209/tmc2209.js) | UART | Writes, reads and replies with the CRC checked, registers with what they set |
 
 Each one's version, and the lowest sigNIMA it works with, are in
 [index.json](index.json).

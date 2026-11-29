@@ -6,6 +6,38 @@ lists what changed in each, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and each protocol follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Added
+
+- 39 protocols, devices and chips, each 1.0.0 with tests of its own:
+  - Buses: I3C (SDR, CCCs, T-bits and dynamic address assignment), LIN (the bit
+    rate from each sync, classic and enhanced checksums), USB Power Delivery (BMC on
+    CC, SOP, PDOs and requests, CRC-32), SDIO and SD in native mode (CMD and one or
+    four DAT lines, every CRC), MDIO (clause 22 and 45), PS/2, Wiegand, IR remotes
+    (NEC, Samsung, RC5), DMX512, DShot (150 to 1200, bidirectional), quadrature
+    encoders and STEP/DIR.
+  - On top of a protocol: SMBus and PMBus (the PEC, LINEAR11 and LINEAR16, Smart
+    Battery), AT commands, MIDI, S.BUS, CANopen (NMT, PDOs, SDOs and abort codes),
+    and J1939 (PGNs in their units, the transport protocol, DM1).
+  - Devices: HD44780 character LCDs in 4 and 8 bits, and the HX711 load-cell ADC.
+  - Components on SPI: SPI NOR flash (W25Q and the 25 series), nRF24L01+, SD cards
+    in SPI mode, MCP2515, SX127x LoRa, TFT displays with MIPI DCS (ILI9341, ST7735,
+    ST7789, with D/C read beside SPI), MAX7219 and ENC28J60.
+  - Components on I2C: 24Cxx EEPROMs, SSD1306 and SH1106 OLEDs, BME280 and BMP280
+    (in °C, hPa and %RH with the chip's own calibration), MPU-6050, -6500 and -9250,
+    DS3231 and DS1307 clocks, INA219 and INA226, SHT3x and SHT4x, ADS1115 and
+    ADS1015, and the PCF8574, PCF8575, MCP23017 and MCP23008 I/O expanders.
+  - Components on UART: NMEA 0183 from GPS receivers, and the TMC2209 and TMC2208
+    stepper drivers.
+- Test helpers for SPI, I2C, UART and CAN signals, and for decoders on top of
+  another.
+
+### Fixed
+
+- I2C 1.0.1: no error at each stop and repeated start. Each comes with a clock of
+  its own, SCL rising before SDA changes, which was taken for a bit.
+
 ## 2026-11-29
 
 ### Added
