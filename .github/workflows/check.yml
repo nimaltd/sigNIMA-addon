@@ -1,0 +1,29 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Protocols, index and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      # Each protocol loads, says its id, name, version and the lowest sigNIMA it works with,
+      # and index.json is as they say: what is on main is what sigNIMA installs.
+      - name: Check
+        run: npm run check
+
+      # Each protocol decodes signals made for it, run by a copy of sigNIMA's own engine.
+      - name: Tests
+        run: npm test

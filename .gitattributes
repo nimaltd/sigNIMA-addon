@@ -1,0 +1,2 @@
+# The protocols' checksums in index.json are over their bytes as they are here: LF everywhere.
+* text=auto eol=lf
