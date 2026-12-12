@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import nrf from "../protocols/nrf24l01/nrf24l01.js";
-import spi from "../protocols/spi/spi.js";
+import nrf from "../protocols/nrf24l01.js";
+import spi from "../protocols/spi.js";
 import { decodeOn, spiBus, spiSelect, texts } from "./helpers.mjs";
 
 const read = (bus, options = {}) => decodeOn(nrf, spi, bus, 1_000_000, { options });

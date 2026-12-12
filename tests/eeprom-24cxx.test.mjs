@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import eeprom from "../protocols/eeprom-24cxx/eeprom-24cxx.js";
-import i2c from "../protocols/i2c/i2c.js";
+import eeprom from "../protocols/eeprom-24cxx.js";
+import i2c from "../protocols/i2c.js";
 import { decodeOn, i2cBus, i2cTransfer, texts } from "./helpers.mjs";
 
 const read = (bus, options = {}) => decodeOn(eeprom, i2c, bus, 1_000_000, { options });

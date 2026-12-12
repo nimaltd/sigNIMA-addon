@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import qspi from "../protocols/qspi/qspi.js";
+import qspi from "../protocols/qspi.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** Bits, MSB first, `lines` at a time: one line on IO0 (or IO1 for data in), two on IO1 IO0, four on IO3 to IO0. */

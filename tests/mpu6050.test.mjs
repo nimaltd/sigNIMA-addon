@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import mpu from "../protocols/mpu6050/mpu6050.js";
-import i2c from "../protocols/i2c/i2c.js";
+import mpu from "../protocols/mpu6050.js";
+import i2c from "../protocols/i2c.js";
 import { decodeOn, i2cBus, i2cTransfer, texts } from "./helpers.mjs";
 
 const read = (bus) => decodeOn(mpu, i2c, bus, 1_000_000);

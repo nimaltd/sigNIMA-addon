@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import dshot from "../protocols/dshot/dshot.js";
+import dshot from "../protocols/dshot.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** A frame: 11 bits of throttle, the telemetry bit, the CRC; each bit high for 3/4 or 3/8 of it. */

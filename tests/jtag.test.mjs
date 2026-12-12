@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import jtag from "../protocols/jtag/jtag.js";
+import jtag from "../protocols/jtag.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** Clocks of 10 samples: TMS, TDI and TDO change as TCK falls, and are read as it rises. */

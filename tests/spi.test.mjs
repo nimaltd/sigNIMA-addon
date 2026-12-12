@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import spi from "../protocols/spi/spi.js";
+import spi from "../protocols/spi.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** A byte in mode 0: each bit set while SCK is low, and read as it rises. */

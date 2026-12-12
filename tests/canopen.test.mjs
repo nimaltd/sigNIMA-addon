@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import can from "../protocols/can/can.js";
-import canopen from "../protocols/canopen/canopen.js";
+import can from "../protocols/can.js";
+import canopen from "../protocols/canopen.js";
 import { canFrames, decodeOn, texts } from "./helpers.mjs";
 
 /** Frames on a CAN bus at 500 kbit/s, read by CAN, then by CANopen on what it found. */

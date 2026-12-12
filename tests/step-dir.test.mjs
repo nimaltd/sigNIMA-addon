@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import stepDir from "../protocols/step-dir/step-dir.js";
+import stepDir from "../protocols/step-dir.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 function steps(bus, count, every) {

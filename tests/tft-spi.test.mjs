@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import tft from "../protocols/tft-spi/tft-spi.js";
-import spi from "../protocols/spi/spi.js";
+import tft from "../protocols/tft-spi.js";
+import spi from "../protocols/spi.js";
 import { decodeOn, spiBus, spiSelect, texts } from "./helpers.mjs";
 
 const cmd = (code) => ({ mosi: code, dc: 0 });

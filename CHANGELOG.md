@@ -6,6 +6,14 @@ lists what changed in each, newest first.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and each protocol follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2026-12-12
+
+### Changed
+
+- Each protocol is one file in `protocols/`, named for its id, as
+  `protocols/uart.js`: the folder each had of its own is gone. `index.json` lists
+  the new places, and sigNIMA installs and updates them as before.
+
 ## 2026-11-29
 
 ### Added

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import usb from "../protocols/usb/usb.js";
+import usb from "../protocols/usb.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 const lsb = (value, count) => Array.from({ length: count }, (_, index) => Math.floor(value / 2 ** index) % 2);

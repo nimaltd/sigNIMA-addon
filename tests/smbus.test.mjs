@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import smbus from "../protocols/smbus/smbus.js";
-import i2c from "../protocols/i2c/i2c.js";
+import smbus from "../protocols/smbus.js";
+import i2c from "../protocols/i2c.js";
 import { decodeOn, i2cBus, i2cTransfer, texts } from "./helpers.mjs";
 
 function crc8(bytes) {

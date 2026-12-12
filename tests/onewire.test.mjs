@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import onewire from "../protocols/onewire/onewire.js";
+import onewire from "../protocols/onewire.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 function crc8(bytes) {

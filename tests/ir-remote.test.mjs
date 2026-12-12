@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import ir from "../protocols/ir-remote/ir-remote.js";
+import ir from "../protocols/ir-remote.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 // At 100 kHz, 10 µs a sample. A receiver module's output: low during a burst.

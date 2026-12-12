@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import sdio from "../protocols/sdio/sdio.js";
+import sdio from "../protocols/sdio.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 function crc7(bits) {

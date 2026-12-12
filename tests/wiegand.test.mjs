@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import wiegand from "../protocols/wiegand/wiegand.js";
+import wiegand from "../protocols/wiegand.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 // At 100 kHz: 50 µs pulses, 2 ms apart, frames 50 ms apart.

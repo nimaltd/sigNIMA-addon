@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import ps2 from "../protocols/ps2/ps2.js";
+import ps2 from "../protocols/ps2.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 // At 1 MHz: a 12 kHz clock, 40 µs low and high.

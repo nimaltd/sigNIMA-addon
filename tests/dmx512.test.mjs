@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import dmx from "../protocols/dmx512/dmx512.js";
+import dmx from "../protocols/dmx512.js";
 import { Bus, decode, texts, uartBytes } from "./helpers.mjs";
 
 // At 1 MHz: 4 samples a bit at 250 kbaud.

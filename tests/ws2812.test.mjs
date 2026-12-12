@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import ws2812 from "../protocols/ws2812/ws2812.js";
+import ws2812 from "../protocols/ws2812.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** LEDs as the wire carries them, at 100 MHz: GRB, MSB first, 0.4 or 0.8 µs high in each 1.25 µs. */

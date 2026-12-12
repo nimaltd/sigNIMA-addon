@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import hx711 from "../protocols/hx711/hx711.js";
+import hx711 from "../protocols/hx711.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** A reading: DOUT low for ready, then 24 bits set as PD_SCK rises and read as it falls, then the extra pulses. */

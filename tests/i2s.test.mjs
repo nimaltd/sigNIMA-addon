@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import i2s from "../protocols/i2s/i2s.js";
+import i2s from "../protocols/i2s.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** Words, MSB first, 16 bits each, on a 10-sample clock: data and WS change as SCK falls, read as it rises. */

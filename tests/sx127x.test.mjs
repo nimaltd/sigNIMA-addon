@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import sx from "../protocols/sx127x/sx127x.js";
-import spi from "../protocols/spi/spi.js";
+import sx from "../protocols/sx127x.js";
+import spi from "../protocols/spi.js";
 import { decodeOn, spiBus, spiSelect, texts } from "./helpers.mjs";
 
 const read = (bus, options = {}) => decodeOn(sx, spi, bus, 1_000_000, { options });

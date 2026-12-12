@@ -3,9 +3,9 @@
 // it, nothing is written: it fails when a protocol is broken or index.json is
 // not as the protocols say.
 //
-// A protocol is a folder of its own holding one file named for its id: a
-// decoder in JavaScript (.js), or a packet description in YAML or JSON (.yaml,
-// .yml, .json). Its version and the lowest sigNIMA it works with are in the
+// A protocol is one file in protocols/, named for its id: a decoder in
+// JavaScript (.js), or a packet description in YAML or JSON (.yaml, .yml,
+// .json). Its version and the lowest sigNIMA it works with are in the
 // file itself, as `version` and `signima`.
 
 import { createHash } from "node:crypto";
@@ -26,24 +26,28 @@ const check = process.argv.includes("--check");
 const problems = [];
 const protocols = [];
 
-for (const folder of readdirSync(PROTOCOLS, { withFileTypes: true }).filter((entry) => entry.isDirectory())) {
-  const id = folder.name;
-  const files = readdirSync(join(PROTOCOLS, id)).filter((name) => /\.(js|ya?ml|json)$/.test(name));
-  if (files.length !== 1) {
-    problems.push(`protocols/${id}: holds ${files.length} protocol files, not one`);
+const named = new Set();
+for (const entry of readdirSync(PROTOCOLS, { withFileTypes: true })) {
+  const file = entry.name;
+  const path = join(PROTOCOLS, file);
+  const where = relative(ROOT, path).replaceAll("\\", "/");
+  if (!entry.isFile() || !/\.(js|ya?ml|json)$/.test(file)) {
+    problems.push(`${where}: protocols/ holds only protocol files, .js, .yaml, .yml or .json, and no folders`);
     continue;
   }
-  const file = files[0];
-  const path = join(PROTOCOLS, id, file);
-  const where = relative(ROOT, path).replaceAll("\\", "/");
+  const id = file.replace(/\.[^.]+$/, "");
+  if (named.has(id)) {
+    problems.push(`${where}: another file is named ${id} too, and a protocol is one file`);
+    continue;
+  }
+  named.add(id);
   const bytes = readFileSync(path);
   try {
-    if (!ID.test(id)) throw new Error("its folder must be named as an id: lower case letters, digits, - and _");
-    if (file.replace(/\.[^.]+$/, "") !== id) throw new Error(`its file must be named ${id} and its kind, as ${id}.js`);
+    if (!ID.test(id)) throw new Error("its file must be named as an id: lower case letters, digits, - and _");
     if (bytes.length > MOST_BYTES) throw new Error("it is bigger than the 1 MB sigNIMA reads");
     if (bytes.includes(13)) throw new Error("it has CR line endings: sigNIMA's checks are over LF only");
     const meta = file.endsWith(".js") ? await decoder(path) : packet(bytes.toString("utf8"));
-    if (meta.id !== id) throw new Error(`its id is ${meta.id}, not ${id} as its folder is named`);
+    if (meta.id !== id) throw new Error(`its id is ${meta.id}, not ${id} as its file is named`);
     if (typeof meta.name !== "string" || !meta.name.trim()) throw new Error("it has no name");
     for (const key of ["version", "signima"]) {
       if (!VERSION.test(String(meta[key] ?? ""))) throw new Error(`its ${key} is ${meta[key] ?? "missing"}: say it as 1.2.3`);

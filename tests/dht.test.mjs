@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import dht from "../protocols/dht/dht.js";
+import dht from "../protocols/dht.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** A reading as the line carries it, at a million samples a second: the host's start, the answer, 40 bits. */

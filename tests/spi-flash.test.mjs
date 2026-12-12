@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import flash from "../protocols/spi-flash/spi-flash.js";
-import spi from "../protocols/spi/spi.js";
+import flash from "../protocols/spi-flash.js";
+import spi from "../protocols/spi.js";
 import { decodeOn, spiBus, spiSelect, texts } from "./helpers.mjs";
 
 const read = (bus, options = {}) => decodeOn(flash, spi, bus, 1_000_000, { options });

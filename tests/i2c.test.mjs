@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import i2c from "../protocols/i2c/i2c.js";
+import i2c from "../protocols/i2c.js";
 import { decode, i2cBus, i2cTransfer, texts } from "./helpers.mjs";
 
 test("a write, a random read with a repeated start, and no error from the clock each stop and start has", () => {

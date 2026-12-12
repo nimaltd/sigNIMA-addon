@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import mcp from "../protocols/mcp2515/mcp2515.js";
-import spi from "../protocols/spi/spi.js";
+import mcp from "../protocols/mcp2515.js";
+import spi from "../protocols/spi.js";
 import { decodeOn, spiBus, spiSelect, texts } from "./helpers.mjs";
 
 const read = (bus) => decodeOn(mcp, spi, bus, 1_000_000);

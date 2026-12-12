@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import midi from "../protocols/midi/midi.js";
-import uart from "../protocols/uart/uart.js";
+import midi from "../protocols/midi.js";
+import uart from "../protocols/uart.js";
 import { Bus, decodeOn, texts, uartBytes } from "./helpers.mjs";
 
 test("notes with running status, a controller, a program, pitch bend, a clock inside a message, and SysEx", () => {

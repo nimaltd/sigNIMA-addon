@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import enc from "../protocols/enc28j60/enc28j60.js";
-import spi from "../protocols/spi/spi.js";
+import enc from "../protocols/enc28j60.js";
+import spi from "../protocols/spi.js";
 import { decodeOn, spiBus, spiSelect, texts } from "./helpers.mjs";
 
 const read = (bus) => decodeOn(enc, spi, bus, 1_000_000);

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import can from "../protocols/can/can.js";
+import can from "../protocols/can.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 function crc15(bits) {

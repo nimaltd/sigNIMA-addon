@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import bme from "../protocols/bme280/bme280.js";
-import i2c from "../protocols/i2c/i2c.js";
+import bme from "../protocols/bme280.js";
+import i2c from "../protocols/i2c.js";
 import { decodeOn, i2cBus, i2cTransfer, texts } from "./helpers.mjs";
 
 const read = (bus) => decodeOn(bme, i2c, bus, 1_000_000);

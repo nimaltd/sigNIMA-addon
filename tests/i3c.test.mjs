@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import i3c from "../protocols/i3c/i3c.js";
+import i3c from "../protocols/i3c.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** An I3C bus, driven bit by bit: SDA set while SCL is low, read as it rises. */

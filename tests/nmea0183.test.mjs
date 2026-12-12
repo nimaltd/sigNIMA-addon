@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import nmea from "../protocols/nmea0183/nmea0183.js";
-import uart from "../protocols/uart/uart.js";
+import nmea from "../protocols/nmea0183.js";
+import uart from "../protocols/uart.js";
 import { ascii, Bus, decodeOn, texts, uartBytes } from "./helpers.mjs";
 
 const read = (bus) => decodeOn(nmea, uart, bus, 1_000_000, { underOptions: { baud: 100_000 } });

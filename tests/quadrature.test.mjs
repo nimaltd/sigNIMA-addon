@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import quadrature from "../protocols/quadrature/quadrature.js";
+import quadrature from "../protocols/quadrature.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** Turns the encoder: `steps` quarter steps, up with A leading, down with B leading. */

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import mdio from "../protocols/mdio/mdio.js";
+import mdio from "../protocols/mdio.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** A frame: a preamble of ones, then each bit set while MDC is low and read as it rises. */

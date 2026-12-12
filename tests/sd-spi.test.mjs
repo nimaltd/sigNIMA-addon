@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import sd from "../protocols/sd-spi/sd-spi.js";
-import spi from "../protocols/spi/spi.js";
+import sd from "../protocols/sd-spi.js";
+import spi from "../protocols/spi.js";
 import { decodeOn, spiBus, spiSelect, texts } from "./helpers.mjs";
 
 function crc16(bytes) {

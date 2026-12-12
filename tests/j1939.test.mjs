@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import can from "../protocols/can/can.js";
-import j1939 from "../protocols/j1939/j1939.js";
+import can from "../protocols/can.js";
+import j1939 from "../protocols/j1939.js";
 import { canFrames, decodeOn, texts } from "./helpers.mjs";
 
 /** A 29-bit ID: priority, PGN and source. */

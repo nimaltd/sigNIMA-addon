@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import max from "../protocols/max7219/max7219.js";
-import spi from "../protocols/spi/spi.js";
+import max from "../protocols/max7219.js";
+import spi from "../protocols/spi.js";
 import { decodeOn, spiBus, spiSelect, texts } from "./helpers.mjs";
 
 const read = (bus) => decodeOn(max, spi, bus, 1_000_000);

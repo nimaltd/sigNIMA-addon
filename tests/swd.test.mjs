@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import swd from "../protocols/swd/swd.js";
+import swd from "../protocols/swd.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** Bits on SWDIO, a clock each of 10 samples, changing as SWCLK falls and read as it rises. */

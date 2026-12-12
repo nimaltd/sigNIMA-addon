@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import tmc from "../protocols/tmc2209/tmc2209.js";
-import uart from "../protocols/uart/uart.js";
+import tmc from "../protocols/tmc2209.js";
+import uart from "../protocols/uart.js";
 import { Bus, decodeOn, texts, uartBytes } from "./helpers.mjs";
 
 function crc8(bytes) {

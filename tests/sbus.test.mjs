@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import sbus from "../protocols/sbus/sbus.js";
-import uart from "../protocols/uart/uart.js";
+import sbus from "../protocols/sbus.js";
+import uart from "../protocols/uart.js";
 import { Bus, decodeOn, texts, uartBytes } from "./helpers.mjs";
 
 /** A frame: 0x0F, 16 channels of 11 bits packed LSB first, flags, footer. */

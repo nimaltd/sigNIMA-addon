@@ -13,7 +13,7 @@ sigrok's `.sr`, VCD or CSV, as sigNIMA saves them.
 
 ## Adding or changing a protocol
 
-1. Write it, or change it, in `protocols/<id>/<id>.js` (or `.yaml`, `.yml`, `.json`)
+1. Write it, or change it, in `protocols/<id>.js` (or `.yaml`, `.yml`, `.json`)
    as sigNIMA's
    [docs/DECODERS.md](https://github.com/nimaltd/sigNIMA/blob/main/docs/DECODERS.md)
    says. Try it first in your own `Documents/sigNIMA/decoders` folder: sigNIMA

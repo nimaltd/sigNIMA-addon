@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import at from "../protocols/at-commands/at-commands.js";
-import uart from "../protocols/uart/uart.js";
+import at from "../protocols/at-commands.js";
+import uart from "../protocols/uart.js";
 import { ascii, Bus, decodeOn, texts, uartBytes } from "./helpers.mjs";
 
 test("commands, their answers, an error code, the prompt, and the last line with no end", () => {

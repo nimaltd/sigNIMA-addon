@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import lin from "../protocols/lin/lin.js";
+import lin from "../protocols/lin.js";
 import { Bus, decode, texts, uartBytes } from "./helpers.mjs";
 
 // 19200 bit/s at 1 MHz: 52 samples a bit.

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import pwm from "../protocols/pwm/pwm.js";
+import pwm from "../protocols/pwm.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 test("PWM says each pulse's duty cycle and each period's frequency", () => {

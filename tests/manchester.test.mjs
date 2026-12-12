@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import manchester from "../protocols/manchester/manchester.js";
+import manchester from "../protocols/manchester.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** Bytes, MSB first, as IEEE 802.3 Manchester at 10 kbit/s and a million samples a second: a 1 rises in its middle. */

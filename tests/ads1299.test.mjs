@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import ads1299 from "../protocols/ads1299/ads1299.js";
-import spi from "../protocols/spi/spi.js";
+import ads1299 from "../protocols/ads1299.js";
+import spi from "../protocols/spi.js";
 import { run } from "../tools/engine.ts";
 import { Bus, decode, texts } from "./helpers.mjs";
 

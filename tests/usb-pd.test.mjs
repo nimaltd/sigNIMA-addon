@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import pd from "../protocols/usb-pd/usb-pd.js";
+import pd from "../protocols/usb-pd.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 // 4b5b codes, written b4..b0, as the spec's table lists them; sent bit 0 first.

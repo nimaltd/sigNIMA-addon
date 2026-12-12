@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import lcd from "../protocols/hd44780/hd44780.js";
+import lcd from "../protocols/hd44780.js";
 import { Bus, decode, texts } from "./helpers.mjs";
 
 /** One E pulse with a nibble on D4 to D7, or a byte on D0 to D7. */
