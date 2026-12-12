@@ -34,6 +34,7 @@ components that sit on a protocol.
 | SDIO / SD (native mode) | [sdio.js](protocols/sdio.js) | SD, SDIO and eMMC on CLK, CMD and DAT0-3: commands, responses, CID and CSD, data blocks with each line's CRC16 |
 | MDIO | [mdio.js](protocols/mdio.js) | Ethernet PHY management, clause 22 and 45, with the standard registers named |
 | SWD | [swd.js](protocols/swd.js) | ARM Serial Wire Debug: requests, ACKs, data, DP and AP registers |
+| SWO (ITM) | [swo.js](protocols/swo.js) | ARM trace on one pin, UART or Manchester: printf in lines, exceptions, PC samples, watched data, timestamps |
 | JTAG | [jtag.js](protocols/jtag.js) | The TAP's states, and IR and DR in and out |
 | 1-Wire | [onewire.js](protocols/onewire.js) | Resets, presence, ROM commands and codes, standard and overdrive |
 | PS/2 | [ps2.js](protocols/ps2.js) | Keyboards and mice, both directions, parity checked, keys pressed and released by name |
@@ -43,6 +44,8 @@ components that sit on a protocol.
 | DShot | [dshot.js](protocols/dshot.js) | DShot150 to 1200 to ESCs: throttle, commands, telemetry bit, CRC; bidirectional too |
 | PWM and servo | [pwm.js](protocols/pwm.js) | Duty cycle and frequency, or a servo's angle |
 | Quadrature encoder | [quadrature.js](protocols/quadrature.js) | A, B and index: position, direction, speed in steps/s or rpm |
+| SSI encoder | [ssi.js](protocols/ssi.js) | Absolute encoders: position and turns, Gray code or binary, status bits |
+| BiSS-C | [biss-c.js](protocols/biss-c.js) | Absolute encoders: position, turns, error and warning bits, CRC-6 checked |
 | STEP / DIR | [step-dir.js](protocols/step-dir.js) | Stepper drivers' STEP, DIR and EN: position, direction, step rate or rpm |
 | Manchester | [manchester.js](protocols/manchester.js) | IEEE 802.3 or G. E. Thomas bits, and words of them |
 | Modbus RTU | [modbus-rtu.yaml](protocols/modbus-rtu.yaml) | Modbus RTU frames on a UART |
@@ -52,6 +55,7 @@ components that sit on a protocol.
 | S.BUS | [sbus.js](protocols/sbus.js) | RC receivers on a UART at 100000 8E2 inverted: 16 channels, flags, failsafe |
 | CANopen | [canopen.js](protocols/canopen.js) | On CAN: NMT, SYNC, EMCY, PDOs, heartbeats, and SDOs with objects and abort codes |
 | J1939 | [j1939.js](protocols/j1939.js) | On CAN: PGNs, values in their units, the transport protocol put back together, DM1 trouble codes |
+| UDS / OBD-II | [uds.js](protocols/uds.js) | On CAN: ISO-TP put back together, UDS services and refusals, OBD-II live data in its units, VINs, trouble codes |
 
 ### Devices
 

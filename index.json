@@ -38,6 +38,16 @@
       "sha256": "0f49e3a9a163168b863c7e774025dc5389f965f2c35193d8c44dfe7353e9c618"
     },
     {
+      "id": "biss-c",
+      "name": "BiSS-C",
+      "description": "BiSS-C absolute encoders: position, turns, error and warning bits, CRC-6 checked",
+      "version": "1.0.0",
+      "signima": "1.0.0",
+      "file": "protocols/biss-c.js",
+      "size": 4157,
+      "sha256": "ea80b6690455bedc6aa9e91f5797a90af1327f2f97c3a9594125c45282fe3b7e"
+    },
+    {
       "id": "bme280",
       "name": "BME280 / BMP280",
       "description": "Bosch BME280 and BMP280 on I2C: settings, and temperature, pressure and humidity with the chip's calibration",
@@ -497,6 +507,16 @@
       "sha256": "49e83f53c4f0191f256f749f1d0d76f9e75e08613001ab8f745663a2330993d5"
     },
     {
+      "id": "ssi",
+      "name": "SSI encoder",
+      "description": "SSI absolute encoders: position and turns, Gray code or binary, with status bits after them",
+      "version": "1.0.0",
+      "signima": "1.0.0",
+      "file": "protocols/ssi.js",
+      "size": 3353,
+      "sha256": "694672ffd5e4a5726c5378b9027a77faaf517de4acd08e42802b704255cbfc7b"
+    },
+    {
       "id": "step-dir",
       "name": "STEP / DIR",
       "description": "Stepper drivers' STEP, DIR and EN: position, direction, step rate or rpm",
@@ -515,6 +535,16 @@
       "file": "protocols/swd.js",
       "size": 4983,
       "sha256": "7a122a60e286d2c57f0bb069e47d5b8781be62ee1447f59db2e0f1e8e17e3dab"
+    },
+    {
+      "id": "swo",
+      "name": "SWO (ITM)",
+      "description": "ARM Cortex-M trace: printf on the ITM's ports, exceptions, PC samples, watched data and timestamps",
+      "version": "1.0.0",
+      "signima": "1.0.0",
+      "file": "protocols/swo.js",
+      "size": 7922,
+      "sha256": "baccfefc97f20d2209ca67b28c7c409d3c01802f13439b9701ee3ecaf5a2dbda"
     },
     {
       "id": "sx127x",
@@ -561,6 +591,17 @@
       "file": "protocols/uart.js",
       "size": 3189,
       "sha256": "46ce900d5f4e35e1f605479055503880ece251f144e634ff8348f1badb97c3fc"
+    },
+    {
+      "id": "uds",
+      "name": "UDS / OBD-II (ISO-TP)",
+      "description": "Car diagnostics on CAN: ISO-TP messages put back together, UDS services, OBD-II live data, VINs and trouble codes",
+      "version": "1.0.0",
+      "signima": "1.0.0",
+      "on": "can",
+      "file": "protocols/uds.js",
+      "size": 14822,
+      "sha256": "dd3d23645df644592d871613d64762abd528c0391c66ec52393e99fac9eb9cce"
     },
     {
       "id": "usb",

@@ -8,6 +8,15 @@ and each protocol follows [Semantic Versioning](https://semver.org/spec/v2.0.0.h
 
 ## 2026-12-12
 
+### Added
+
+- SWO, the trace pin of ARM's Cortex-M, as a UART or Manchester-coded: printf on the
+  ITM's ports in lines, exceptions, PC samples, watched data, timestamps, overflows.
+- SSI and BiSS-C absolute encoders: position and turns; BiSS-C's CRC-6, error and
+  warning bits, tested on answers of real encoders from RLS's application note.
+- UDS and OBD-II on CAN: ISO-TP messages put back together, services, refusals,
+  live data in its units, VINs, and trouble codes.
+
 ### Changed
 
 - Each protocol is one file in `protocols/`, named for its id, as
